@@ -16,6 +16,9 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: criar-slides-html-apresentador
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,7 +87,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: release-gate-${{ github.run_id }}
-          path: dist/release-gate
+          path: criar-slides-html-apresentador/dist/release-gate
           if-no-files-found: ignore
       - name: Publish release and runtime assets
         env:
